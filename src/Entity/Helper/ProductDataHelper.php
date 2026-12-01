@@ -69,11 +69,9 @@ class ProductDataHelper
      * The Klaviyo catalog feed suffixes product numbers with the language (e.g. ABC123-NL),
      * so event product ids need the same suffix to match the catalog items.
      */
-    public function getProductNumberWithLocaleSuffix(ProductEntity $productEntity, string $languageId, Context $context): string
+    public function getProductNumberWithLocaleSuffix(string $productNumber, string $languageId, Context $context): string
     {
-        $localeCode = $this->localeCodeProducer->getLocaleCodeFromContext($languageId, $context);
-
-        return $productEntity->getProductNumber() . '-' . \strtoupper(\explode('-', $localeCode)[0]);
+        return $productNumber . '-' . \strtoupper(\explode('-', $this->localeCodeProducer->getLocaleCodeFromContext($languageId, $context))[0]);
     }
 
     public function getProductViewPageUrlByContext(

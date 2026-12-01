@@ -98,7 +98,7 @@ class CartEventRequestTranslator
             $cart->getPrice()->getTotalPrice(),
             $lineItem->getPrice()->getTotalPrice(),
             $lineItem->getLabel(),
-            $addedProductInfo->getId(),
+            $this->productTypeNumber == 'product-id' ? $lineItem->getReferencedId() : $this->productDataHelper->getProductNumberWithLocaleSuffix($addedProductInfo->getSku(), $context->getLanguageId(), $context->getContext()),
             $addedProductInfo->getSku(),
             $addedProductInfo->getProductCategories(),
             $addedProductInfo->getImageUrl(),
@@ -125,7 +125,7 @@ class CartEventRequestTranslator
         $price = $lineItem->getPrice();
 
         return new CartEventDTO\CartProductInfo(
-            $this->productTypeNumber == 'product-id' ? $lineItem->getReferencedId() : $this->productDataHelper->getProductNumberWithLocaleSuffix($product, $context->getLanguageId(), $context->getContext()),
+            $this->productTypeNumber == 'product-id' ? $lineItem->getReferencedId() : $this->productDataHelper->getProductNumberWithLocaleSuffix($product->getProductNumber(), $context->getLanguageId(), $context->getContext()),
             $product->getProductNumber(),
             $lineItem->getLabel(),
             $lineItem->getQuantity(),

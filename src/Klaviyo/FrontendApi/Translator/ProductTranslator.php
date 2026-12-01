@@ -61,7 +61,7 @@ class ProductTranslator
         )->getBisVariantField();
 
         if ($productIdType === 'product-number') {
-            $productId = $this->productDataHelper->getProductNumberWithLocaleSuffix($product, $salesChannelContext->getLanguageId(), $context);
+            $productId = $this->productDataHelper->getProductNumberWithLocaleSuffix($product->getProductNumber(), $salesChannelContext->getLanguageId(), $context);
         } else {
             $productId = $product->getId();
         }

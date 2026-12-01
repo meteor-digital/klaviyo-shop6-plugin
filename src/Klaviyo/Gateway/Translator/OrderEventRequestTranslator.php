@@ -376,7 +376,7 @@ class OrderEventRequestTranslator
                         $orderEntity->getLanguageId()
                     );
                     $productNumber = $product->getProductNumber();
-                    $productNumberWithLocaleSuffix = $this->productDataHelper->getProductNumberWithLocaleSuffix($product, $orderEntity->getLanguageId(), $context);
+                    $productNumberWithLocaleSuffix = $this->productDataHelper->getProductNumberWithLocaleSuffix($productNumber, $orderEntity->getLanguageId(), $context);
                     $imageUrl = $this->productDataHelper->getCoverImageUrl($context, $product);
                     $categories = $this->productDataHelper->getCategoryNames($context, $product);
                     $manufacturerName = $this->productDataHelper->getManufacturerName($context, $product) ?? '';
