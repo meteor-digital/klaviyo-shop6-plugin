@@ -61,7 +61,11 @@ class ProductTranslator
         )->getBisVariantField();
 
         if ($productIdType === 'product-number') {
-            $productId = $product->getProductNumber();
+            $productId = $this->productDataHelper->getKlaviyoProductNumber(
+                $product,
+                $salesChannelContext->getLanguageId(),
+                $context
+            );
         } else {
             $productId = $product->getId();
         }

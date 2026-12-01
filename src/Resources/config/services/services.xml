@@ -143,6 +143,7 @@
             <argument type="service" id="sales_channel.repository"/>
             <argument type="service" id="Shopware\Core\System\SalesChannel\Context\SalesChannelContextFactory"/>
             <argument type="service" id="Symfony\Component\HttpFoundation\RequestStack"/>
+            <argument type="service" id="Klaviyo\Integration\Utils\LocaleCodeProducer"/>
         </service>
         <service id="Klaviyo\Integration\Entity\Helper\NewsletterSubscriberHelper">
             <argument type="service" id="newsletter_recipient.repository"/>

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Klaviyo\Integration\Entity\Helper;
 
 use Klaviyo\Integration\Klaviyo\Client\Exception\OrderItemProductNotFound;
+use Klaviyo\Integration\Utils\LocaleCodeProducer;
 use Shopware\Core\Checkout\Order\Aggregate\OrderLineItem\OrderLineItemEntity;
 use Shopware\Core\Content\Category\CategoryCollection;
 use Shopware\Core\Content\Category\CategoryDefinition;
@@ -37,7 +38,9 @@ class ProductDataHelper
     private EntityRepository $salesChannelRepository;
     private AbstractSalesChannelContextFactory $salesChannelContextFactory;
     private RequestStack $requestStack;
+    private LocaleCodeProducer $localeCodeProducer;
     private array $contexts = [];
+    private array $productNumberSuffixes = [];
 
     public function __construct(
         UrlGeneratorInterface $urlGenerator,
@@ -48,7 +51,8 @@ class ProductDataHelper
         SeoUrlPlaceholderHandlerInterface $seoUrlReplacer,
         EntityRepository $salesChannelRepository,
         AbstractSalesChannelContextFactory $salesChannelContextFactory,
-        RequestStack $requestStack
+        RequestStack $requestStack,
+        LocaleCodeProducer $localeCodeProducer
     ) {
         $this->urlGenerator = $urlGenerator;
         $this->productRepository = $productRepository;
@@ -59,6 +63,21 @@ class ProductDataHelper
         $this->salesChannelRepository = $salesChannelRepository;
         $this->salesChannelContextFactory = $salesChannelContextFactory;
         $this->requestStack = $requestStack;
+        $this->localeCodeProducer = $localeCodeProducer;
+    }
+
+    /**
+     * The Klaviyo catalog feed suffixes product numbers with the language (e.g. ABC123-NL),
+     * so event product ids need the same suffix to match the catalog items.
+     */
+    public function getKlaviyoProductNumber(ProductEntity $productEntity, string $languageId, Context $context): string
+    {
+        if (!isset($this->productNumberSuffixes[$languageId])) {
+            $localeCode = $this->localeCodeProducer->getLocaleCodeFromContext($languageId, $context);
+            $this->productNumberSuffixes[$languageId] = '-' . \strtoupper(\explode('-', $localeCode)[0]);
+        }
+
+        return $productEntity->getProductNumber() . $this->productNumberSuffixes[$languageId];
     }
 
     public function getProductViewPageUrlByContext(

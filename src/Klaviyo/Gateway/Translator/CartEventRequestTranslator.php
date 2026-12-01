@@ -98,7 +98,7 @@ class CartEventRequestTranslator
             $cart->getPrice()->getTotalPrice(),
             $lineItem->getPrice()->getTotalPrice(),
             $lineItem->getLabel(),
-            $this->productTypeNumber == 'product-id' ? $lineItem->getReferencedId() : $addedProductInfo->getSku(),
+            $addedProductInfo->getId(),
             $addedProductInfo->getSku(),
             $addedProductInfo->getProductCategories(),
             $addedProductInfo->getImageUrl(),
@@ -125,7 +125,13 @@ class CartEventRequestTranslator
         $price = $lineItem->getPrice();
 
         return new CartEventDTO\CartProductInfo(
-            $this->productTypeNumber == 'product-id' ? $lineItem->getReferencedId() : $product->getProductNumber(),
+            $this->productTypeNumber == 'product-id'
+                ? $lineItem->getReferencedId()
+                : $this->productDataHelper->getKlaviyoProductNumber(
+                    $product,
+                    $context->getLanguageId(),
+                    $context->getContext()
+                ),
             $product->getProductNumber(),
             $lineItem->getLabel(),
             $lineItem->getQuantity(),

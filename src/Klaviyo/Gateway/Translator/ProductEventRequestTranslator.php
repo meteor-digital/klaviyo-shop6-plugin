@@ -37,13 +37,18 @@ class ProductEventRequestTranslator
                 $languageId
             );
             $productNumber = $product->getProductNumber();
+            $klaviyoProductNumber = $this->productDataHelper->getKlaviyoProductNumber(
+                $product,
+                $orderEntity->getLanguageId(),
+                $context
+            );
             $imageUrl = $this->productDataHelper->getCoverImageUrl($context, $product);
             $categories = $this->productDataHelper->getCategoryNames($context, $product);
             $manufacturerName = $this->productDataHelper->getManufacturerName($context, $product) ?? '';
         } catch (OrderItemProductNotFound $e) {
             // TODO: fix such behavior more elegant in future.
             $productUrl = $imageUrl = $manufacturerName = '';
-            $productNumber = 'deleted';
+            $productNumber = $klaviyoProductNumber = 'deleted';
             $categories = [];
         }
 
@@ -55,7 +60,7 @@ class ProductEventRequestTranslator
             $customerProperties,
             $lineItem->getUnitPrice(),
             $context->orderIdentificationFlag == 'order-id' ? $lineItem->getOrderId() : $orderEntity->getOrderNumber(),
-            $context->productIdentificationType == 'product-id' ? $lineItem->getProductId() : $productNumber,
+            $context->productIdentificationType == 'product-id' ? $lineItem->getProductId() : $klaviyoProductNumber,
             $productNumber,
             $lineItem->getLabel(),
             $lineItem->getQuantity(),
