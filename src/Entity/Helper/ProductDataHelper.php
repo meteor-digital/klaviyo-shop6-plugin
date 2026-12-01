@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Klaviyo\Integration\Entity\Helper;
 
 use Klaviyo\Integration\Klaviyo\Client\Exception\OrderItemProductNotFound;
+use Klaviyo\Integration\Utils\LocaleCodeProducer;
 use Shopware\Core\Checkout\Order\Aggregate\OrderLineItem\OrderLineItemEntity;
 use Shopware\Core\Content\Category\CategoryCollection;
 use Shopware\Core\Content\Category\CategoryDefinition;
@@ -37,6 +38,7 @@ class ProductDataHelper
     private EntityRepository $salesChannelRepository;
     private AbstractSalesChannelContextFactory $salesChannelContextFactory;
     private RequestStack $requestStack;
+    private LocaleCodeProducer $localeCodeProducer;
     private array $contexts = [];
 
     public function __construct(
@@ -48,7 +50,8 @@ class ProductDataHelper
         SeoUrlPlaceholderHandlerInterface $seoUrlReplacer,
         EntityRepository $salesChannelRepository,
         AbstractSalesChannelContextFactory $salesChannelContextFactory,
-        RequestStack $requestStack
+        RequestStack $requestStack,
+        LocaleCodeProducer $localeCodeProducer
     ) {
         $this->urlGenerator = $urlGenerator;
         $this->productRepository = $productRepository;
@@ -59,6 +62,16 @@ class ProductDataHelper
         $this->salesChannelRepository = $salesChannelRepository;
         $this->salesChannelContextFactory = $salesChannelContextFactory;
         $this->requestStack = $requestStack;
+        $this->localeCodeProducer = $localeCodeProducer;
+    }
+
+    /**
+     * The Klaviyo catalog feed suffixes product numbers with the language (e.g. ABC123-NL),
+     * so event product ids need the same suffix to match the catalog items.
+     */
+    public function getProductNumberWithLocaleSuffix(string $productNumber, string $languageId, Context $context): string
+    {
+        return $productNumber . '-' . \strtoupper(\explode('-', $this->localeCodeProducer->getLocaleCodeFromContext($languageId, $context))[0]);
     }
 
     public function getProductViewPageUrlByContext(

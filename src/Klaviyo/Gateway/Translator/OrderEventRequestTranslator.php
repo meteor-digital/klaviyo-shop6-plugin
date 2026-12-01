@@ -376,19 +376,20 @@ class OrderEventRequestTranslator
                         $orderEntity->getLanguageId()
                     );
                     $productNumber = $product->getProductNumber();
+                    $productNumberWithLocaleSuffix = $this->productDataHelper->getProductNumberWithLocaleSuffix($productNumber, $orderEntity->getLanguageId(), $context);
                     $imageUrl = $this->productDataHelper->getCoverImageUrl($context, $product);
                     $categories = $this->productDataHelper->getCategoryNames($context, $product);
                     $manufacturerName = $this->productDataHelper->getManufacturerName($context, $product) ?? '';
                 } catch (OrderItemProductNotFound $e) {
                     // TODO: fix such behavior more elegant in future.
                     $productUrl = $imageUrl = $manufacturerName = '';
-                    $productNumber = 'deleted';
+                    $productNumber = $productNumberWithLocaleSuffix = 'deleted';
                     $categories = [];
                 }
 
                 $products->add(
                     new OrderProductItemInfo(
-                        $context->productIdentificationType == 'product-id' ? $lineItem->getId() : $productNumber,
+                        $context->productIdentificationType == 'product-id' ? $lineItem->getId() : $productNumberWithLocaleSuffix,
                         $productNumber,
                         $lineItem->getLabel(),
                         $lineItem->getQuantity(),

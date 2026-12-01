@@ -1,5 +1,5 @@
 {
-    "version": "2.20.1",
+    "version": "2.20.2",
     "name": "klaviyo/shopware-klaviyo",
     "description": "Shopware 6 plugin for Klaviyo integration",
     "type": "shopware-platform-plugin",

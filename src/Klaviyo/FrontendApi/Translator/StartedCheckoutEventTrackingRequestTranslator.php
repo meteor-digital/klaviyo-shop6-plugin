@@ -88,7 +88,7 @@ class StartedCheckoutEventTrackingRequestTranslator
 
         return new CheckoutLineItemInfo(
             $lineItem->getLabel(),
-            $productIdType == 'product-id' ? $lineItem->getReferencedId() : $product->getProductNumber(),
+            $productIdType == 'product-id' ? $lineItem->getReferencedId() : $this->productDataHelper->getProductNumberWithLocaleSuffix($product->getProductNumber(), $context->getLanguageId(), $context->getContext()),
             $product->getProductNumber(),
             $categories,
             $imageUrl,
