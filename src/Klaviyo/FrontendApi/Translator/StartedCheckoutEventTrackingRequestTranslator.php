@@ -88,13 +88,7 @@ class StartedCheckoutEventTrackingRequestTranslator
 
         return new CheckoutLineItemInfo(
             $lineItem->getLabel(),
-            $productIdType == 'product-id'
-                ? $lineItem->getReferencedId()
-                : $this->productDataHelper->getKlaviyoProductNumber(
-                    $product,
-                    $context->getLanguageId(),
-                    $context->getContext()
-                ),
+            $productIdType == 'product-id' ? $lineItem->getReferencedId() : $this->productDataHelper->getProductNumberWithLocaleSuffix($product, $context->getLanguageId(), $context->getContext()),
             $product->getProductNumber(),
             $categories,
             $imageUrl,

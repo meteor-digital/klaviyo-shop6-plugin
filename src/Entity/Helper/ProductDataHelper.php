@@ -40,7 +40,6 @@ class ProductDataHelper
     private RequestStack $requestStack;
     private LocaleCodeProducer $localeCodeProducer;
     private array $contexts = [];
-    private array $productNumberSuffixes = [];
 
     public function __construct(
         UrlGeneratorInterface $urlGenerator,
@@ -70,14 +69,11 @@ class ProductDataHelper
      * The Klaviyo catalog feed suffixes product numbers with the language (e.g. ABC123-NL),
      * so event product ids need the same suffix to match the catalog items.
      */
-    public function getKlaviyoProductNumber(ProductEntity $productEntity, string $languageId, Context $context): string
+    public function getProductNumberWithLocaleSuffix(ProductEntity $productEntity, string $languageId, Context $context): string
     {
-        if (!isset($this->productNumberSuffixes[$languageId])) {
-            $localeCode = $this->localeCodeProducer->getLocaleCodeFromContext($languageId, $context);
-            $this->productNumberSuffixes[$languageId] = '-' . \strtoupper(\explode('-', $localeCode)[0]);
-        }
+        $localeCode = $this->localeCodeProducer->getLocaleCodeFromContext($languageId, $context);
 
-        return $productEntity->getProductNumber() . $this->productNumberSuffixes[$languageId];
+        return $productEntity->getProductNumber() . '-' . \strtoupper(\explode('-', $localeCode)[0]);
     }
 
     public function getProductViewPageUrlByContext(
